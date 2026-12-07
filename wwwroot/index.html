@@ -1,0 +1,1099 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechStore</title>
+
+    <style>
+
+        /* ==============================
+           ESTILOS GENERALES
+        ============================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #222;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+        }
+
+        /* ==============================
+           BARRA DE NAVEGACION
+        ============================== */
+
+        header {
+            background-color: #2056b5;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            width: 150px;
+            cursor: pointer;
+        }
+
+        .buscador {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border-radius: 25px;
+            padding: 8px 15px;
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .buscador input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .buscador button {
+            background: transparent;
+        }
+
+        .buscador img {
+            width: 22px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #36a9ef;
+            padding: 10px 15px;
+            font-size: 15px;
+        }
+
+        nav button:hover {
+            background-color: #8bd3ff;
+        }
+
+        nav img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: white;
+        }
+
+        /* ==============================
+           CONTENEDOR PRINCIPAL
+        ============================== */
+
+        main {
+            width: 90%;
+            max-width: 1300px;
+            margin: 30px auto;
+        }
+
+        .presentacion {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        /* ==============================
+           MENU DE CATEGORIAS
+        ============================== */
+
+        .categorias {
+            background-color: white;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .categorias h3 {
+            margin-bottom: 15px;
+        }
+
+        .categorias button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: transparent;
+            padding: 12px 5px;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .categorias button:hover {
+            background-color: #d9edff;
+        }
+
+        .categorias img {
+            width: 25px;
+            height: 25px;
+            object-fit: contain;
+        }
+
+        /* ==============================
+           BANNER PUBLICITARIO
+        ============================== */
+
+        .banner {
+            min-height: 290px;
+            background-image: url("img/banner.png");
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .banner-contenido {
+            width: 48%;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background-color: #ff9800;
+            color: #222;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .banner h1 {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .banner p {
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .btn-comprar {
+            background-color: #079de3;
+            color: white;
+            padding: 12px 25px;
+            font-size: 15px;
+        }
+
+        .btn-comprar:hover {
+            background-color: #2056b5;
+        }
+
+        /* ==============================
+           TARJETAS DE PRODUCTOS
+        ============================== */
+
+        .titulo-seccion {
+            margin-bottom: 25px;
+            font-size: 25px;
+        }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .producto {
+            background-color: white;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+        .producto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px #00000020;
+        }
+
+        .producto img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .producto h3 {
+            font-size: 17px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .producto p {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            color: #555;
+        }
+
+        .precio {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2056b5;
+            margin-top: auto;
+            margin-bottom: 12px;
+        }
+
+        .btn-agregar {
+            background-color: #2056b5;
+            color: white;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .btn-agregar:hover {
+            background-color: #079de3;
+        }
+
+        /* ==============================
+           CONTROL DE PAGINAS
+        ============================== */
+
+        .oculto {
+            display: none;
+        }
+
+        .btn-volver {
+            background-color: #2056b5;
+            color: white;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+        }
+
+        /* ==============================
+           CARRITO DE COMPRAS
+        ============================== */
+
+        .item-carrito {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .item-carrito img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        .item-informacion {
+            flex: 1;
+        }
+
+        .item-informacion p {
+            margin-top: 8px;
+        }
+
+        .btn-eliminar {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 15px;
+        }
+
+        .total {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: right;
+            margin-top: 25px;
+        }
+
+        /* ==============================
+           FORMULARIO LOGIN
+        ============================== */
+
+        .login {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            border: 1px solid #ddd;
+        }
+
+        .login h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .login label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .login input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .login button {
+            width: 100%;
+        }
+
+        #mensajeLogin {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* ==============================
+           DISEÑO RESPONSIVE
+        ============================== */
+
+        @media (max-width: 900px) {
+
+            .presentacion {
+                grid-template-columns: 180px 1fr;
+            }
+
+            .productos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .banner h1 {
+                font-size: 22px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+            }
+
+            .buscador {
+                width: 100%;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .presentacion {
+                grid-template-columns: 1fr;
+            }
+
+            .productos {
+                grid-template-columns: 1fr;
+            }
+
+            .banner {
+                min-height: 330px;
+                padding: 20px;
+                background-position: right center;
+            }
+
+            .banner-contenido {
+                width: 65%;
+                background-color: #ffffffd9;
+                padding: 15px;
+                border-radius: 10px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ==============================
+         BARRA DE NAVEGACION
+    =============================== -->
+
+    <header>
+
+        <a href="#" onclick="mostrarPagina('inicio'); return false;">
+            <img src="img/Logotipo TechStore en blanco y azul.png" class="logo" alt="TechStore">
+        </a>
+
+        <div class="buscador">
+
+            <input type="search"
+                   id="buscar"
+                   placeholder="Buscar productos..."
+                   oninput="buscarProductos()"
+                   aria-label="Buscar productos">
+
+            <button onclick="buscarProductos()" aria-label="Buscar">
+                <img src="img/Ícono de lupa negra sobre fondo transparente.png" alt="">
+            </button>
+
+        </div>
+
+        <nav>
+
+            <button onclick="abrirCatalogo()">
+                Catalogo
+                <img src="img/catalogo.png" alt="">
+            </button>
+
+            <button onclick="mostrarPagina('carrito')">
+                Carrito
+                <img src="img/carrito.png" alt="">
+                <span id="cantidadCarrito">0</span>
+            </button>
+
+            <button class="btn-login"
+                    onclick="mostrarPagina('login')">
+                Login
+                <img src="img/usuario.png" alt="">
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- ==============================
+             PAGINA DE INICIO
+        =============================== -->
+
+        <section id="inicio">
+
+            <div class="presentacion">
+
+                <!-- MENU LATERAL -->
+
+                <aside class="categorias">
+
+                    <h3>Categorias</h3>
+
+                    <button onclick="filtrarCategoria('Telefono')">
+                        <img src="img/Ícono de smartphone negro minimalista.png" alt="">
+                        Telefono
+                    </button>
+
+                    <button onclick="filtrarCategoria('Laptop')">
+                        <img src="img/Imagen de ChatGPT 6 dic 2026, 06_32_37 p.m.png" alt="">
+                        Laptop
+                    </button>
+
+                    <button onclick="filtrarCategoria('Audifono')">
+                        <img src="img/Imagen de ChatGPT 6 dic 2026, 06_34_20 p.m.png" alt="">
+                        Audifono
+                    </button>
+
+                    <button onclick="filtrarCategoria('Reloj')">
+                        <img src="img/Imagen de ChatGPT 6 dic 2026, 06_35_17 p.m.png" alt="">
+                        Reloj
+                    </button>
+
+                </aside>
+
+                <!-- BANNER PUBLICITARIO -->
+
+                <div class="banner">
+
+                    <div class="banner-contenido">
+
+                        <span class="etiqueta">
+                            Informacion
+                        </span>
+
+                        <h1>Eleva tu experiencia tecnologica</h1>
+
+                        <p>
+                            Descubre nuestra seleccion de audifonos,
+                            dispositivos electronicos y accesorios
+                            tecnologicos. Encuentra la combinacion
+                            perfecta entre calidad, innovacion y estilo.
+                        </p>
+
+                        <button class="btn-comprar"
+                                onclick="abrirCatalogo()">
+                            Comprar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <h2 class="titulo-seccion">
+                Productos destacados
+            </h2>
+
+            <div class="productos" id="productosInicio">
+                <!-- Productos generados con JavaScript -->
+            </div>
+
+        </section>
+
+        <!-- ==============================
+             PAGINA DE CATALOGO
+        =============================== -->
+
+        <section id="catalogo" class="oculto">
+
+            <button class="btn-volver"
+                    onclick="mostrarPagina('inicio')">
+                Volver al inicio
+            </button>
+
+            <h2 class="titulo-seccion" id="tituloCatalogo">
+                Catalogo de productos
+            </h2>
+
+            <div class="productos" id="productosCatalogo">
+                <!-- Productos generados con JavaScript -->
+            </div>
+
+        </section>
+
+        <!-- ==============================
+             PAGINA DE CARRITO
+        =============================== -->
+
+        <section id="carrito" class="oculto">
+
+            <button class="btn-volver"
+                    onclick="abrirCatalogo()">
+                Continuar comprando
+            </button>
+
+            <h2 class="titulo-seccion">
+                Carrito de compras
+            </h2>
+
+            <div id="listaCarrito"></div>
+
+            <div class="total">
+
+                <h2>
+                    Total: $<span id="totalCarrito">0.00</span>
+                </h2>
+
+                <br>
+
+                <button class="btn-comprar"
+                        onclick="finalizarCompra()">
+                    Finalizar compra
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ==============================
+             PAGINA DE LOGIN
+        =============================== -->
+
+        <section id="login" class="oculto">
+
+            <button class="btn-volver"
+                    onclick="mostrarPagina('inicio')">
+                Volver al inicio
+            </button>
+
+            <form class="login" onsubmit="iniciarSesion(event)">
+
+                <h2>Iniciar sesion</h2>
+
+                <label for="correo">Correo electronico</label>
+
+                <input type="email"
+                       id="correo"
+                       placeholder="Ingrese su correo"
+                       required>
+
+                <label for="contrasena">Contrasena</label>
+
+                <input type="password"
+                       id="contrasena"
+                       placeholder="Ingrese su contrasena"
+                       required>
+
+                <button type="submit" class="btn-comprar">
+                    Iniciar sesion
+                </button>
+
+                <p id="mensajeLogin"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        // ==============================
+        // ARRAY DE PRODUCTOS
+        // ==============================
+
+        const productos = [
+
+            {
+                id: 1,
+                nombre: "Smart TV 4K Ultra HD",
+                descripcion: "Disfruta de tus peliculas favoritas con una excelente calidad de imagen y colores vibrantes.",
+                precio: 449.99,
+                categoria: "Television",
+                imagen: "img/Imagen de ChatGPT 6 dic 2026, 06_41_02 p.m.png"
+            },
+
+            {
+                id: 2,
+                nombre: "Audifonos Premium Bluetooth",
+                descripcion: "Experimenta un sonido envolvente, graves potentes y un diseno ergonomico para mayor comodidad.",
+                precio: 89.99,
+                categoria: "Audifono",
+                imagen: "img/Imagen de ChatGPT 6 dic 2026, 06_41_23 p.m.png"
+            },
+
+            {
+                id: 3,
+                nombre: "Camara Digital Reflex DSLR",
+                descripcion: "Captura momentos inolvidables con imagenes de alta resolucion y enfoque preciso.",
+                precio: 649.99,
+                categoria: "Camara",
+                imagen: "img/Imagen de ChatGPT 6 dic 2026, 06_41_35 p.m.png"
+            },
+
+            {
+                id: 4,
+                nombre: "Telefono Xiaomi 15 Pro Max",
+                descripcion: "Disfruta de un rendimiento excepcional, pantalla de alta resolucion y un diseno moderno.",
+                precio: 700.00,
+                categoria: "Telefono",
+                imagen: "img/Imagen de ChatGPT 6 dic 2026, 06_52_29 p.m.png"
+            },
+
+            {
+                id: 5,
+                nombre: "Acer Nitro 5",
+                descripcion: "Computadora portatil ideal para videojuegos, desarrollo de software y actividades profesionales.",
+                precio: 850.99,
+                categoria: "Laptop",
+                imagen: "img/Imagen de ChatGPT 6 dic 2026, 06_53_36 p.m.png"
+            },
+
+            {
+                id: 6,
+                nombre: "Solar Plus 20 Pro",
+                descripcion: "Reloj inteligente con monitoreo de actividad fisica, notificaciones y funciones deportivas.",
+                precio: 299.99,
+                categoria: "Reloj",
+                imagen: "img/Imagen de ChatGPT 6 dic 2026, 06_54_43 p.m.png"
+            }
+
+        ];
+
+        // Array para guardar los productos del carrito
+
+        let carrito = [];
+
+
+        // ==============================
+        // MOSTRAR PAGINAS
+        // ==============================
+
+        function mostrarPagina(pagina) {
+
+            const paginas = [
+                "inicio",
+                "catalogo",
+                "carrito",
+                "login"
+            ];
+
+            paginas.forEach(function (nombre) {
+
+                document.getElementById(nombre)
+                    .classList.add("oculto");
+
+            });
+
+            document.getElementById(pagina)
+                .classList.remove("oculto");
+
+            if (pagina === "carrito") {
+                mostrarCarrito();
+            }
+
+            window.scrollTo(0, 0);
+
+        }
+
+
+        // ==============================
+        // GENERAR TARJETAS DE PRODUCTOS
+        // ==============================
+
+        function mostrarProductos(lista, contenedor) {
+
+            const espacio = document.getElementById(contenedor);
+
+            espacio.innerHTML = "";
+
+            if (lista.length === 0) {
+
+                espacio.innerHTML =
+                    "<p>No se encontraron productos.</p>";
+
+                return;
+
+            }
+
+            lista.forEach(function (producto) {
+
+                espacio.innerHTML += `
+
+                    <article class="producto">
+
+                        <img src="${producto.imagen}"
+                             alt="${producto.nombre}">
+
+                        <h3>${producto.nombre}</h3>
+
+                        <p>${producto.descripcion}</p>
+
+                        <div class="precio">
+                            $${producto.precio.toFixed(2)}
+                        </div>
+
+                        <button class="btn-agregar"
+                                onclick="agregarCarrito(${producto.id})">
+                            Agregar al carrito
+                        </button>
+
+                    </article>
+
+                `;
+
+            });
+
+        }
+
+
+        // ==============================
+        // ABRIR CATALOGO
+        // ==============================
+
+        function abrirCatalogo() {
+
+            document.getElementById("buscar").value = "";
+
+            document.getElementById("tituloCatalogo")
+                .textContent = "Catalogo de productos";
+
+            mostrarProductos(productos, "productosCatalogo");
+
+            mostrarPagina("catalogo");
+
+        }
+
+
+        // ==============================
+        // BUSCAR PRODUCTOS
+        // ==============================
+
+        function buscarProductos() {
+
+            const texto = document.getElementById("buscar")
+                .value.toLowerCase().trim();
+
+            const resultado = productos.filter(function (producto) {
+
+                return producto.nombre.toLowerCase().includes(texto)
+                    || producto.categoria.toLowerCase().includes(texto);
+
+            });
+
+            document.getElementById("tituloCatalogo")
+                .textContent = "Resultados de busqueda";
+
+            mostrarProductos(resultado, "productosCatalogo");
+
+            mostrarPagina("catalogo");
+
+        }
+
+
+        // ==============================
+        // FILTRAR POR CATEGORIAS
+        // ==============================
+
+        function filtrarCategoria(categoria) {
+
+            document.getElementById("buscar").value = "";
+
+            const resultado = productos.filter(function (producto) {
+
+                return producto.categoria === categoria;
+
+            });
+
+            document.getElementById("tituloCatalogo")
+                .textContent = categoria;
+
+            mostrarProductos(resultado, "productosCatalogo");
+
+            mostrarPagina("catalogo");
+
+        }
+
+
+        // ==============================
+        // AGREGAR AL CARRITO
+        // ==============================
+
+        function agregarCarrito(id) {
+
+            const producto = productos.find(function (p) {
+
+                return p.id === id;
+
+            });
+
+            const existente = carrito.find(function (p) {
+
+                return p.id === id;
+
+            });
+
+            if (existente) {
+
+                existente.cantidad++;
+
+            } else {
+
+                carrito.push({
+
+                    ...producto,
+                    cantidad: 1
+
+                });
+
+            }
+
+            actualizarCantidad();
+
+            alert(producto.nombre + " agregado al carrito.");
+
+        }
+
+
+        // ==============================
+        // ACTUALIZAR CONTADOR
+        // ==============================
+
+        function actualizarCantidad() {
+
+            let cantidad = 0;
+
+            carrito.forEach(function (producto) {
+
+                cantidad += producto.cantidad;
+
+            });
+
+            document.getElementById("cantidadCarrito")
+                .textContent = cantidad;
+
+        }
+
+
+        // ==============================
+        // VISUALIZAR CARRITO
+        // ==============================
+
+        function mostrarCarrito() {
+
+            const lista = document.getElementById("listaCarrito");
+
+            lista.innerHTML = "";
+
+            let total = 0;
+
+            if (carrito.length === 0) {
+
+                lista.innerHTML = "<p>El carrito esta vacio.</p>";
+
+            }
+
+            carrito.forEach(function (producto) {
+
+                const subtotal = producto.precio * producto.cantidad;
+
+                total += subtotal;
+
+                lista.innerHTML += `
+
+                    <div class="item-carrito">
+
+                        <img src="${producto.imagen}"
+                             alt="${producto.nombre}">
+
+                        <div class="item-informacion">
+
+                            <h3>${producto.nombre}</h3>
+
+                            <p>Precio: $${producto.precio.toFixed(2)}</p>
+
+                            <p>Cantidad: ${producto.cantidad}</p>
+
+                            <p>Subtotal: $${subtotal.toFixed(2)}</p>
+
+                        </div>
+
+                        <button class="btn-eliminar"
+                                onclick="eliminarProducto(${producto.id})">
+                            Eliminar
+                        </button>
+
+                    </div>
+
+                `;
+
+            });
+
+            document.getElementById("totalCarrito")
+                .textContent = total.toFixed(2);
+
+        }
+
+
+        // ==============================
+        // ELIMINAR PRODUCTOS
+        // ==============================
+
+        function eliminarProducto(id) {
+
+            carrito = carrito.filter(function (producto) {
+
+                return producto.id !== id;
+
+            });
+
+            actualizarCantidad();
+
+            mostrarCarrito();
+
+        }
+
+
+        // ==============================
+        // FINALIZAR COMPRA
+        // ==============================
+
+        function finalizarCompra() {
+
+            if (carrito.length === 0) {
+
+                alert("El carrito esta vacio.");
+
+            } else {
+
+                alert("Compra simulada correctamente.");
+
+                carrito = [];
+
+                actualizarCantidad();
+
+                mostrarCarrito();
+
+            }
+
+        }
+
+
+        // ==============================
+        // INICIO DE SESION SIMULADO
+        // ==============================
+
+        function iniciarSesion(event) {
+
+            event.preventDefault();
+
+            const correo = document.getElementById("correo").value;
+
+            const contrasena =
+                document.getElementById("contrasena").value;
+
+            const mensaje = document.getElementById("mensajeLogin");
+
+            if (correo === "admin@techstore.com"
+                && contrasena === "1234") {
+
+                mensaje.style.color = "green";
+
+                mensaje.textContent = "Inicio de sesion correcto.";
+
+            } else {
+
+                mensaje.style.color = "red";
+
+                mensaje.textContent = "Credenciales incorrectas.";
+
+            }
+
+        }
+
+
+        // ==============================
+        // CARGA INICIAL DEL SITIO WEB
+        // ==============================
+
+        mostrarProductos(
+            productos.slice(0, 3),
+            "productosInicio"
+        );
+
+        mostrarProductos(
+            productos,
+            "productosCatalogo"
+        );
+
+    </script>
+
+</body>
+</html>
